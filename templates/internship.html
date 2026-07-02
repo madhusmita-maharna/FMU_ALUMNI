@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0"/>
+
+  <title>FM University Internship Portal</title>
+
+  <!-- Bootstrap -->
+
+  <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:linear-gradient(135deg,#0d1b2a,#1b4b91);
+      color:white;
+      padding:70px 20px;
+    }
+
+    .hero h1{
+      font-size:48px;
+      font-weight:bold;
+    }
+
+    .hero p{
+      margin-top:15px;
+      font-size:18px;
+      opacity:0.9;
+    }
+
+    .top-btn{
+      border-radius:50px;
+      padding:12px 25px;
+      font-weight:bold;
+    }
+
+    /* INTERNSHIP CARD */
+
+    .internship-card{
+      background:white;
+      border-radius:20px;
+      padding:25px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      transition:0.3s;
+      height:100%;
+      position:relative;
+    }
+
+    .internship-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .badge-role{
+      position:absolute;
+      top:20px;
+      right:20px;
+      background:#0d6efd;
+      color:white;
+      padding:6px 14px;
+      border-radius:50px;
+      font-size:13px;
+    }
+
+    .company-logo{
+      width:70px;
+      height:70px;
+      border-radius:15px;
+      background:#e9f2ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      color:#0d6efd;
+      margin-bottom:20px;
+    }
+
+    .internship-info{
+      color:#6c757d;
+      margin-bottom:8px;
+      font-size:15px;
+    }
+
+    .internship-info i{
+      color:#0d6efd;
+      margin-right:8px;
+    }
+
+    .stipend{
+      color:#198754;
+      font-size:18px;
+      font-weight:bold;
+    }
+
+    .card-actions{
+      margin-top:20px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .card-actions button{
+      border-radius:50px;
+      padding:8px 18px;
+      font-size:14px;
+    }
+
+    /* MODAL */
+
+    .modal-content{
+      border-radius:20px;
+      border:none;
+    }
+
+    .modal-header{
+      background:#0d6efd;
+      color:white;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#0d1b2a;
+      color:white;
+      padding:25px;
+      text-align:center;
+      margin-top:50px;
+    }
+
+    @media(max-width:768px){
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero h1{
+        font-size:34px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+
+        <h1>
+          FM University <br>
+          Internship Portal
+        </h1>
+
+        <p>
+          Discover internships, industrial training and career opportunities from top companies.
+        </p>
+
+        <div class="mt-4">
+
+          <!-- CREATE INTERNSHIP -->
+
+          <button
+            class="btn btn-light text-primary top-btn me-2"
+            data-bs-toggle="modal"
+            data-bs-target="#internshipModal"
+          >
+
+            <i class="bi bi-plus-circle"></i>
+
+            Create Internship
+
+          </button>
+
+          <!-- BACK TO JOB PORTAL -->
+
+          <a href="{{ url_for('jobportal') }}"
+             class="btn btn-outline-light top-btn">
+
+            <i class="bi bi-arrow-left"></i>
+
+            Back To Job Portal
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/3135/3135810.png"
+          class="img-fluid"
+          style="max-width:350px;"
+        >
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- INTERNSHIP LIST -->
+
+<section class="py-5">
+
+  <div class="container">
+
+    <div class="row g-4"
+         id="internshipContainer"></div>
+
+  </div>
+
+</section>
+
+<!-- CREATE INTERNSHIP MODAL -->
+
+<div class="modal fade"
+     id="internshipModal">
+
+  <div class="modal-dialog modal-lg">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5 class="modal-title">
+
+          Create Internship
+
+        </h5>
+
+        <button
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+        ></button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+
+            <label>Company Name</label>
+
+            <input
+            type="text"
+            class="form-control"
+            id="company">
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Internship Position</label>
+
+            <select
+            class="form-select"
+            id="position">
+
+              <option value="">
+                Select Position
+              </option>
+
+              <option>Web Developer Intern</option>
+              <option>Frontend Intern</option>
+              <option>Backend Intern</option>
+              <option>Python Intern</option>
+              <option>Java Intern</option>
+              <option>Data Analyst Intern</option>
+              <option>UI/UX Intern</option>
+              <option>HR Intern</option>
+              <option>Marketing Intern</option>
+              <option>AI/ML Intern</option>
+
+            </select>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Location</label>
+
+            <select
+            class="form-select"
+            id="location">
+
+              <option value="">
+                Select Location
+              </option>
+
+              <option>Bangalore</option>
+              <option>Hyderabad</option>
+              <option>Pune</option>
+              <option>Bhubaneswar</option>
+              <option>Delhi</option>
+              <option>Mumbai</option>
+              <option>Remote</option>
+
+            </select>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Stipend</label>
+
+            <input
+            type="text"
+            class="form-control"
+            id="stipend">
+
+          </div>
+
+          <div class="col-md-12 mb-3">
+
+            <label>Description</label>
+
+            <textarea
+            class="form-control"
+            rows="4"
+            id="description"></textarea>
+
+          </div>
+
+        </div>
+
+        <button
+        class="btn btn-primary w-100"
+        onclick="createInternship()">
+
+          Create Internship
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- APPLY MODAL -->
+
+<div class="modal fade"
+     id="applyModal">
+
+  <div class="modal-dialog">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5 class="modal-title">
+
+          Apply Internship
+
+        </h5>
+
+        <button
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+        ></button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="mb-3">
+
+          <label>Your Name</label>
+
+          <input
+          type="text"
+          class="form-control"
+          id="applicantName">
+
+        </div>
+
+        <div class="mb-3">
+
+          <label>Upload Resume</label>
+
+          <input
+          type="file"
+          class="form-control"
+          id="resume">
+
+        </div>
+
+        <button
+        class="btn btn-success w-100"
+        onclick="submitApplication()">
+
+          Submit Application
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+  © 2026 FM University Internship Portal |
+  All Rights Reserved
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+  let selectedInternship = "";
+
+  let internships = [
+
+    {
+      company:"Infosys",
+      position:"Web Developer Intern",
+      location:"Bangalore",
+      stipend:"₹15,000 / month",
+      description:"Work on frontend development projects using HTML, CSS and JavaScript.",
+      owner:false
+    },
+
+    {
+      company:"TCS",
+      position:"Data Analyst Intern",
+      location:"Bhubaneswar",
+      stipend:"₹18,000 / month",
+      description:"Analyze business data and prepare dashboards and reports.",
+      owner:false
+    },
+
+    {
+      company:"Wipro",
+      position:"UI/UX Intern",
+      location:"Hyderabad",
+      stipend:"₹20,000 / month",
+      description:"Design modern UI layouts and improve user experience.",
+      owner:true
+    },
+
+    {
+      company:"Capgemini",
+      position:"Python Intern",
+      location:"Pune",
+      stipend:"₹16,000 / month",
+      description:"Develop backend systems using Python and Flask.",
+      owner:false
+    }
+
+  ];
+
+  function displayInternships(){
+
+    const container =
+    document.getElementById('internshipContainer');
+
+    container.innerHTML = '';
+
+    internships.forEach((internship,index)=>{
+
+      container.innerHTML += `
+
+        <div class="col-lg-4">
+
+          <div class="internship-card">
+
+            <span class="badge-role">
+              ${internship.position}
+            </span>
+
+            <div class="company-logo">
+
+              <i class="bi bi-mortarboard-fill"></i>
+
+            </div>
+
+            <h4>${internship.company}</h4>
+
+            <p class="internship-info">
+
+              <i class="bi bi-geo-alt-fill"></i>
+
+              ${internship.location}
+
+            </p>
+
+            <p class="stipend">
+
+              ${internship.stipend}
+
+            </p>
+
+            <p>
+
+              ${internship.description.substring(0,80)}...
+
+            </p>
+
+            <div class="card-actions">
+
+              <button
+                class="btn btn-outline-primary"
+                onclick="viewInternship(${index})"
+              >
+
+                View
+
+              </button>
+
+              ${
+                internship.owner ? `
+
+                <button
+                  class="btn btn-warning"
+                  onclick="editInternship(${index})"
+                >
+
+                  Edit
+
+                </button>
+
+                <button
+                  class="btn btn-danger"
+                  onclick="deleteInternship(${index})"
+                >
+
+                  Delete
+
+                </button>
+
+                ` : `
+
+                <button
+                  class="btn btn-success"
+                  onclick="openApplyModal('${internship.position}')"
+                >
+
+                  Apply
+
+                </button>
+
+                `
+              }
+
+            </div>
+
+          </div>
+
+        </div>
+
+      `;
+
+    });
+
+  }
+
+  displayInternships();
+
+  function createInternship(){
+
+    const company =
+    document.getElementById('company').value;
+
+    const position =
+    document.getElementById('position').value;
+
+    const location =
+    document.getElementById('location').value;
+
+    const stipend =
+    document.getElementById('stipend').value;
+
+    const description =
+    document.getElementById('description').value;
+
+    if(
+      company === '' ||
+      position === '' ||
+      location === '' ||
+      stipend === '' ||
+      description === ''
+    ){
+
+      alert('Please fill all fields');
+
+      return;
+
+    }
+
+    internships.push({
+
+      company,
+      position,
+      location,
+      stipend,
+      description,
+      owner:true
+
+    });
+
+    displayInternships();
+
+    alert('Internship Created Successfully');
+
+    document.getElementById('company').value = '';
+    document.getElementById('position').value = '';
+    document.getElementById('location').value = '';
+    document.getElementById('stipend').value = '';
+    document.getElementById('description').value = '';
+
+  }
+
+  function viewInternship(index){
+
+    const internship = internships[index];
+
+    alert(
+
+      "Company: " + internship.company +
+
+      "\n\nPosition: " + internship.position +
+
+      "\n\nLocation: " + internship.location +
+
+      "\n\nStipend: " + internship.stipend +
+
+      "\n\nDescription: " + internship.description
+
+    );
+
+  }
+
+  function openApplyModal(position){
+
+    selectedInternship = position;
+
+    const modal =
+    new bootstrap.Modal(
+      document.getElementById('applyModal')
+    );
+
+    modal.show();
+
+  }
+
+  function submitApplication(){
+
+    const name =
+    document.getElementById('applicantName').value;
+
+    const resume =
+    document.getElementById('resume').files[0];
+
+    if(name === '' || !resume){
+
+      alert('Please enter name and upload resume');
+
+      return;
+
+    }
+
+    alert(
+      'Application Submitted Successfully for ' +
+      selectedInternship
+    );
+
+    document.getElementById('applicantName').value = '';
+
+    document.getElementById('resume').value = '';
+
+    bootstrap.Modal.getInstance(
+      document.getElementById('applyModal')
+    ).hide();
+
+  }
+
+  function editInternship(index){
+
+    if(!internships[index].owner){
+
+      alert('Only admin can edit');
+
+      return;
+
+    }
+
+    const internship = internships[index];
+
+    const newCompany =
+    prompt('Edit Company', internship.company);
+
+    const newPosition =
+    prompt('Edit Position', internship.position);
+
+    const newLocation =
+    prompt('Edit Location', internship.location);
+
+    const newStipend =
+    prompt('Edit Stipend', internship.stipend);
+
+    const newDescription =
+    prompt('Edit Description', internship.description);
+
+    if(
+      newCompany &&
+      newPosition &&
+      newLocation &&
+      newStipend &&
+      newDescription
+    ){
+
+      internships[index] = {
+
+        ...internship,
+
+        company:newCompany,
+        position:newPosition,
+        location:newLocation,
+        stipend:newStipend,
+        description:newDescription
+
+      };
+
+      displayInternships();
+
+      alert('Internship Updated Successfully');
+
+    }
+
+  }
+
+  function deleteInternship(index){
+
+    if(!internships[index].owner){
+
+      alert('Only admin can delete');
+
+      return;
+
+    }
+
+    if(confirm('Delete this internship?')){
+
+      internships.splice(index,1);
+
+      displayInternships();
+
+      alert('Internship Deleted');
+
+    }
+
+  }
+
+</script>
+
+</body>
+
+</html>

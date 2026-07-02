@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - FMU Alumni Portal</title>
+
+    <style>
+
+        :root{
+            --primary:#0b4f3b;
+            --accent:#dfb15b;
+            --bg-dark:#041e16;
+            --text-light:#f3e9dc;
+            --text-muted:#8ca69e;
+            --transition:all .4s ease;
+        }
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
+
+        body{
+
+            font-family:Segoe UI, sans-serif;
+
+            background:var(--bg-dark);
+
+            display:flex;
+
+            justify-content:center;
+
+            align-items:center;
+
+            min-height:100vh;
+
+            padding:20px;
+
+            background-image:
+            radial-gradient(circle at top left,
+            rgba(11,79,59,.5), transparent 40%),
+
+            radial-gradient(circle at bottom right,
+            rgba(223,177,91,.15), transparent 40%);
+        }
+
+        .register-container{
+
+            width:100%;
+
+            max-width:480px;
+
+            background:rgba(255,255,255,.03);
+
+            border:1px solid rgba(255,255,255,.08);
+
+            backdrop-filter:blur(18px);
+
+            border-radius:20px;
+
+            padding:35px 30px;
+
+            box-shadow:0 20px 40px rgba(0,0,0,.5);
+        }
+
+        .register-header{
+
+            text-align:center;
+
+            margin-bottom:25px;
+        }
+
+        .register-header h2{
+
+            color:var(--text-light);
+
+            font-size:30px;
+
+            margin-bottom:8px;
+        }
+
+        .register-header p{
+
+            color:var(--accent);
+
+            font-size:14px;
+
+            letter-spacing:1px;
+
+            text-transform:uppercase;
+        }
+
+        .form-group{
+            margin-bottom:18px;
+        }
+
+        .form-group label{
+
+            display:block;
+
+            color:var(--text-muted);
+
+            margin-bottom:7px;
+
+            font-size:14px;
+
+            font-weight:600;
+        }
+
+        .form-group input,
+        .form-group select{
+
+            width:100%;
+
+            padding:13px;
+
+            border:none;
+
+            outline:none;
+
+            border-radius:10px;
+
+            background:rgba(0,0,0,.35);
+
+            color:var(--text-light);
+
+            border:1px solid rgba(255,255,255,.08);
+
+            transition:var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus{
+
+            border-color:var(--accent);
+
+            box-shadow:0 0 15px rgba(223,177,91,.2);
+        }
+
+        .form-group select option{
+            background:#041e16;
+        }
+
+        .year-row{
+
+            display:flex;
+
+            gap:15px;
+        }
+
+        .year-row .form-group{
+            flex:1;
+        }
+
+        .btn-register{
+
+            width:100%;
+
+            padding:14px;
+
+            border:none;
+
+            border-radius:10px;
+
+            background:linear-gradient(
+            135deg,#0b4f3b,#063325);
+
+            color:white;
+
+            font-size:16px;
+
+            font-weight:bold;
+
+            cursor:pointer;
+
+            transition:var(--transition);
+
+            margin-top:5px;
+        }
+
+        .btn-register:hover{
+
+            background:linear-gradient(
+            135deg,#ecd097,#b88728);
+
+            color:#041e16;
+
+            transform:translateY(-2px);
+        }
+
+        .error-message{
+
+            display:none;
+
+            background:rgba(255,0,0,.15);
+
+            color:#ffb4b4;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            margin-bottom:20px;
+
+            font-size:14px;
+        }
+
+        .success-message{
+
+            background:rgba(0,255,0,.12);
+
+            color:#9dffb1;
+
+            padding:12px;
+
+            border-radius:10px;
+
+            margin-bottom:20px;
+
+            font-size:14px;
+
+            text-align:center;
+        }
+
+        .form-footer{
+
+            text-align:center;
+
+            margin-top:25px;
+
+            color:var(--text-muted);
+
+            font-size:14px;
+        }
+
+        .form-footer a{
+
+            color:var(--accent);
+
+            text-decoration:none;
+
+            font-weight:600;
+        }
+
+        .form-footer a:hover{
+            text-decoration:underline;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="register-container">
+
+    <div class="register-header">
+
+        <h2>Create Account</h2>
+
+        <p>Alumni of FMU</p>
+
+    </div>
+
+    <!-- FLASH MESSAGE -->
+
+    {% with messages = get_flashed_messages() %}
+
+        {% if messages %}
+
+            {% for message in messages %}
+
+                <div class="
+                {% if 'Successful' in message %}
+                success-message
+                {% else %}
+                error-message
+                {% endif %}
+                "
+                style="display:block;">
+
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+    <!-- ERROR BOX -->
+
+    <div id="errorBox"
+         class="error-message"></div>
+
+    <!-- REGISTER FORM -->
+
+    <form
+    id="registerForm"
+    method="POST"
+    action="{{ url_for('register') }}">
+
+        <!-- FULL NAME -->
+
+        <div class="form-group">
+
+            <label>Full Name</label>
+
+            <input
+            type="text"
+            id="name"
+            name="fullname"
+            placeholder="Enter your full name"
+            required>
+
+        </div>
+
+        <!-- EMAIL -->
+
+        <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter Gmail address"
+            required>
+
+        </div>
+
+        <!-- PASSWORD -->
+
+        <div class="form-group">
+
+            <label>Password</label>
+
+            <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter strong password"
+            required>
+
+        </div>
+
+        <!-- ROLE -->
+
+        <div class="form-group">
+
+            <label>Portal Role</label>
+
+            <select
+            id="role"
+            name="role"
+            required>
+
+                <option value="">
+                    Select role
+                </option>
+
+                <option>
+                    Student
+                </option>
+
+                <option>
+                    Alumni
+                </option>
+
+                <option>
+                    Admin
+                </option>
+
+            </select>
+
+        </div>
+
+        <!-- PROGRAM -->
+
+        <div class="form-group">
+
+            <label>Program Name</label>
+
+            <select
+            id="program"
+            name="program"
+            required>
+
+                <option value="">
+                    Select program
+                </option>
+
+                <option>MCA</option>
+
+                <option>MCA Lateral</option>
+
+                <option>M.Sc. IT</option>
+
+                <option>M.Tech CS</option>
+
+                <option>M.Phil CS</option>
+
+                <option>PhD</option>
+
+                <option>SIP</option>
+
+            </select>
+
+        </div>
+
+        <!-- YEAR SECTION -->
+
+        <div class="year-row">
+
+            <div class="form-group">
+
+                <label>Start Year</label>
+
+                <input
+                type="number"
+                id="startYear"
+                name="start_year"
+                placeholder="2023"
+                required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label>Completion Year</label>
+
+                <input
+                type="number"
+                id="endYear"
+                name="end_year"
+                placeholder="2026"
+                required>
+
+            </div>
+
+        </div>
+
+        <!-- BUTTON -->
+
+        <button
+        type="submit"
+        class="btn-register">
+
+            Register Account
+
+        </button>
+
+    </form>
+
+    <!-- FOOTER -->
+
+    <div class="form-footer">
+
+        <p>
+
+            Already have an account?
+
+            <a href="{{ url_for('login') }}">
+
+                Login Here
+
+            </a>
+
+        </p>
+
+        <p style="margin-top:10px;">
+
+            <a href="{{ url_for('home') }}">
+
+                Return to Homepage
+
+            </a>
+
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+    const form =
+    document.getElementById("registerForm");
+
+    form.addEventListener("submit", function(event){
+
+        const email =
+        document.getElementById("email")
+        .value.trim();
+
+        const password =
+        document.getElementById("password")
+        .value;
+
+        const startYear =
+        parseInt(
+            document.getElementById("startYear").value
+        );
+
+        const endYear =
+        parseInt(
+            document.getElementById("endYear").value
+        );
+
+        const errorBox =
+        document.getElementById("errorBox");
+
+        /* EMAIL VALIDATION */
+
+        const gmailRegex =
+        /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+
+        if(!gmailRegex.test(email)){
+
+            event.preventDefault();
+
+            errorBox.style.display = "block";
+
+            errorBox.innerHTML =
+            "❌ Please enter valid Gmail address.";
+
+            return;
+        }
+
+        /* PASSWORD VALIDATION */
+
+        if(password.length < 6){
+
+            event.preventDefault();
+
+            errorBox.style.display = "block";
+
+            errorBox.innerHTML =
+            "❌ Password must be at least 6 characters.";
+
+            return;
+        }
+
+        /* YEAR VALIDATION */
+
+        const gap = endYear - startYear;
+
+        if(gap !== 0 && gap !== 3 && gap !== 4){
+
+            event.preventDefault();
+
+            errorBox.style.display = "block";
+
+            errorBox.innerHTML =
+            "❌ Year gap must be 0, 3 or 4.";
+
+            return;
+        }
+
+        /* HIDE ERROR */
+
+        errorBox.style.display = "none";
+
+    });
+
+</script>
+
+</body>
+
+</html>

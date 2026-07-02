@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0"/>
+
+  <title>FM University Job Portal</title>
+
+  <!-- Bootstrap -->
+
+  <link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  rel="stylesheet"/>
+
+  <!-- Bootstrap Icons -->
+
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f4f7fb;
+    }
+
+    /* HERO */
+
+    .hero{
+      background:linear-gradient(135deg,#0d1b2a,#1b4b91);
+      color:white;
+      padding:70px 20px;
+    }
+
+    .hero h1{
+      font-size:50px;
+      font-weight:bold;
+    }
+
+    .hero p{
+      font-size:18px;
+      opacity:0.9;
+      margin-top:15px;
+    }
+
+    .hero img{
+      max-width:350px;
+    }
+
+    .top-btn{
+      border-radius:50px;
+      padding:12px 28px;
+      font-weight:bold;
+    }
+
+    /* FILTER */
+
+    .filter-box{
+      background:white;
+      padding:25px;
+      border-radius:20px;
+      margin-top:-40px;
+      position:relative;
+      z-index:10;
+      box-shadow:0 6px 20px rgba(0,0,0,0.08);
+    }
+
+    /* STATS */
+
+    .stats-section{
+      margin-top:40px;
+    }
+
+    .stats-card{
+      background:white;
+      border-radius:20px;
+      padding:25px;
+      text-align:center;
+      box-shadow:0 4px 15px rgba(0,0,0,0.06);
+      transition:0.3s;
+    }
+
+    .stats-card:hover{
+      transform:translateY(-5px);
+    }
+
+    .stats-card i{
+      font-size:40px;
+      color:#0d6efd;
+      margin-bottom:10px;
+    }
+
+    .stats-card h2{
+      font-weight:bold;
+    }
+
+    /* JOB CARD */
+
+    .job-card{
+      background:white;
+      border-radius:22px;
+      padding:25px;
+      box-shadow:0 4px 15px rgba(0,0,0,0.08);
+      transition:0.3s;
+      height:100%;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .job-card:hover{
+      transform:translateY(-7px);
+    }
+
+    .job-badge{
+      position:absolute;
+      top:20px;
+      right:20px;
+      background:#0d6efd;
+      color:white;
+      padding:6px 15px;
+      border-radius:50px;
+      font-size:12px;
+      font-weight:bold;
+    }
+
+    .company-logo{
+      width:75px;
+      height:75px;
+      border-radius:18px;
+      background:#e9f2ff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      color:#0d6efd;
+      margin-bottom:20px;
+    }
+
+    .job-card h4{
+      font-weight:bold;
+    }
+
+    .job-info{
+      color:#6c757d;
+      font-size:15px;
+      margin-bottom:8px;
+    }
+
+    .job-info i{
+      color:#0d6efd;
+      margin-right:8px;
+    }
+
+    .salary{
+      font-size:18px;
+      color:#198754;
+      font-weight:bold;
+    }
+
+    .job-actions{
+      margin-top:20px;
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+
+    .job-actions button{
+      border-radius:50px;
+      padding:8px 18px;
+      font-size:14px;
+    }
+
+    /* MODAL */
+
+    .modal-content{
+      border-radius:20px;
+      border:none;
+    }
+
+    .modal-header{
+      background:#0d6efd;
+      color:white;
+    }
+
+    /* FOOTER */
+
+    footer{
+      background:#0d1b2a;
+      color:white;
+      padding:25px;
+      text-align:center;
+      margin-top:60px;
+    }
+
+    @media(max-width:768px){
+
+      .hero{
+        text-align:center;
+      }
+
+      .hero h1{
+        font-size:35px;
+      }
+
+      .filter-box{
+        margin-top:20px;
+      }
+
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="container">
+
+    <div class="row align-items-center">
+
+      <div class="col-lg-6">
+
+        <h1>
+
+          FM University <br>
+          Job Portal
+
+        </h1>
+
+        <p>
+
+          Discover jobs, internships, and career opportunities
+          from alumni and top recruiters.
+
+        </p>
+
+        <div class="mt-4">
+
+          <!-- POST JOB -->
+
+          <button
+            class="btn btn-light text-primary top-btn me-2"
+            data-bs-toggle="modal"
+            data-bs-target="#jobModal"
+          >
+
+            <i class="bi bi-plus-circle"></i>
+
+            Post Job
+
+          </button>
+
+          <!-- HOMEPAGE -->
+
+          <a href="{{ url_for('home') }}"
+             class="btn btn-outline-light top-btn">
+
+            <i class="bi bi-house"></i>
+
+            Homepage
+
+          </a>
+
+          <!-- DASHBOARD -->
+
+          <a href="{{ url_for('dashboard') }}"
+             class="btn btn-warning top-btn ms-2">
+
+            <i class="bi bi-speedometer2"></i>
+
+            Dashboard
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="col-lg-6 text-center mt-5 mt-lg-0">
+
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
+          class="img-fluid"
+        >
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FILTER -->
+
+<div class="container">
+
+  <div class="filter-box">
+
+    <div class="row g-3">
+
+      <div class="col-md-4">
+
+        <input
+          type="text"
+          class="form-control"
+          id="searchInput"
+          placeholder="Search Company..."
+          onkeyup="searchJobs()"
+        >
+
+      </div>
+
+      <div class="col-md-4">
+
+        <select
+        class="form-select"
+        id="positionFilter"
+        onchange="searchJobs()">
+
+          <option value="">Select Position</option>
+
+          <option>Software Developer</option>
+          <option>Frontend Developer</option>
+          <option>Backend Developer</option>
+          <option>Full Stack Developer</option>
+          <option>Java Developer</option>
+          <option>Python Developer</option>
+          <option>Data Analyst</option>
+          <option>AI/ML Engineer</option>
+          <option>Cyber Security Analyst</option>
+          <option>Cloud Engineer</option>
+          <option>UI/UX Designer</option>
+          <option>Graphic Designer</option>
+          <option>Digital Marketing Executive</option>
+          <option>HR Manager</option>
+          <option>Business Analyst</option>
+          <option>Network Engineer</option>
+          <option>DevOps Engineer</option>
+
+        </select>
+
+      </div>
+
+      <div class="col-md-4">
+
+        <select
+        class="form-select"
+        id="locationFilter"
+        onchange="searchJobs()">
+
+          <option value="">Select Location</option>
+
+          <option>Bangalore</option>
+          <option>Hyderabad</option>
+          <option>Pune</option>
+          <option>Chennai</option>
+          <option>Mumbai</option>
+          <option>Delhi</option>
+          <option>Kolkata</option>
+          <option>Bhubaneswar</option>
+          <option>Balasore</option>
+          <option>Noida</option>
+          <option>Gurgaon</option>
+          <option>Ahmedabad</option>
+          <option>Remote</option>
+
+        </select>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- STATS -->
+
+<section class="stats-section">
+
+  <div class="container">
+
+    <div class="row g-4">
+
+      <!-- TOTAL JOBS -->
+
+      <div class="col-md-3">
+
+        <a href="#jobContainer"
+           class="text-decoration-none text-dark">
+
+          <div class="stats-card">
+
+            <i class="bi bi-briefcase-fill"></i>
+
+            <h2 id="totalJobs">0</h2>
+
+            <p>Total Jobs</p>
+
+          </div>
+
+        </a>
+
+      </div>
+
+      <!-- COMPANIES -->
+
+      <div class="col-md-3">
+
+        <a href="{{ url_for('company') }}"
+           class="text-decoration-none">
+
+          <div class="stats-card">
+
+            <i class="bi bi-building"></i>
+
+            <h2>50+</h2>
+
+            <p>Companies</p>
+
+          </div>
+
+        </a>
+
+      </div>
+
+      <!-- APPLICANTS -->
+
+      <div class="col-md-3">
+
+        <div class="stats-card">
+
+          <i class="bi bi-people-fill"></i>
+
+          <h2>200+</h2>
+
+          <p>Applicants</p>
+
+        </div>
+
+      </div>
+
+      <!-- INTERNSHIP -->
+
+      <div class="col-md-3">
+
+        <a href="{{ url_for('internship') }}"
+           class="text-decoration-none text-dark">
+
+          <div class="stats-card">
+
+            <i class="bi bi-mortarboard-fill"></i>
+
+            <h2>100+</h2>
+
+            <p>Internships</p>
+
+          </div>
+
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- JOB LIST -->
+
+<section class="py-5">
+
+  <div class="container">
+
+    <div class="row g-4"
+         id="jobContainer">
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- MODAL -->
+
+<div class="modal fade"
+     id="jobModal">
+
+  <div class="modal-dialog modal-lg">
+
+    <div class="modal-content">
+
+      <div class="modal-header">
+
+        <h5 class="modal-title">
+
+          Create Job
+
+        </h5>
+
+        <button
+          class="btn-close btn-close-white"
+          data-bs-dismiss="modal"
+        ></button>
+
+      </div>
+
+      <div class="modal-body">
+
+        <div class="row">
+
+          <div class="col-md-6 mb-3">
+
+            <label>Company Name</label>
+
+            <input
+            type="text"
+            class="form-control"
+            id="company">
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Position</label>
+
+            <select
+            class="form-select"
+            id="position">
+
+              <option value="">Select Position</option>
+
+              <option>Software Developer</option>
+              <option>Frontend Developer</option>
+              <option>Backend Developer</option>
+              <option>Full Stack Developer</option>
+              <option>Java Developer</option>
+              <option>Python Developer</option>
+              <option>Data Analyst</option>
+              <option>AI/ML Engineer</option>
+              <option>Cyber Security Analyst</option>
+              <option>Cloud Engineer</option>
+              <option>UI/UX Designer</option>
+              <option>Graphic Designer</option>
+              <option>Digital Marketing Executive</option>
+              <option>HR Manager</option>
+              <option>Business Analyst</option>
+              <option>Network Engineer</option>
+              <option>DevOps Engineer</option>
+
+            </select>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Location</label>
+
+            <select
+            class="form-select"
+            id="location">
+
+              <option value="">Select Location</option>
+
+              <option>Bangalore</option>
+              <option>Hyderabad</option>
+              <option>Pune</option>
+              <option>Chennai</option>
+              <option>Mumbai</option>
+              <option>Delhi</option>
+              <option>Kolkata</option>
+              <option>Bhubaneswar</option>
+              <option>Balasore</option>
+              <option>Noida</option>
+              <option>Gurgaon</option>
+              <option>Ahmedabad</option>
+              <option>Remote</option>
+
+            </select>
+
+          </div>
+
+          <div class="col-md-6 mb-3">
+
+            <label>Salary</label>
+
+            <input
+            type="text"
+            class="form-control"
+            id="salary">
+
+          </div>
+
+          <div class="col-md-12 mb-3">
+
+            <label>Description</label>
+
+            <textarea
+              class="form-control"
+              rows="4"
+              id="description"
+            ></textarea>
+
+          </div>
+
+        </div>
+
+        <button
+        class="btn btn-primary w-100"
+        onclick="createJob()">
+
+          Create Job
+
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+
+  <p>
+
+    © 2026 FM University Alumni Job Portal |
+    All Rights Reserved
+
+  </p>
+
+</footer>
+
+<!-- BOOTSTRAP JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+  let jobs = [
+
+    {
+      company:"Infosys",
+      position:"Software Developer",
+      location:"Bangalore",
+      salary:"₹8 LPA",
+      description:"Hiring freshers for software development projects.",
+      owner:true
+    },
+
+    {
+      company:"TCS",
+      position:"Data Analyst",
+      location:"Bhubaneswar",
+      salary:"₹6 LPA",
+      description:"Analyze reports and business data.",
+      owner:false
+    },
+
+    {
+      company:"Wipro",
+      position:"UI/UX Designer",
+      location:"Hyderabad",
+      salary:"₹7 LPA",
+      description:"Create modern UI/UX designs.",
+      owner:false
+    }
+
+  ];
+
+  function updateStats(){
+
+    document.getElementById('totalJobs').innerText = jobs.length;
+
+  }
+
+  function displayJobs(filteredJobs = jobs){
+
+    const container =
+    document.getElementById('jobContainer');
+
+    container.innerHTML = '';
+
+    filteredJobs.forEach((job,index)=>{
+
+      container.innerHTML += `
+
+        <div class="col-lg-4">
+
+          <div class="job-card">
+
+            <span class="job-badge">
+              ${job.position}
+            </span>
+
+            <div class="company-logo">
+
+              <i class="bi bi-briefcase-fill"></i>
+
+            </div>
+
+            <h4>${job.company}</h4>
+
+            <p class="job-info">
+
+              <i class="bi bi-geo-alt-fill"></i>
+
+              ${job.location}
+
+            </p>
+
+            <p class="salary">
+
+              ${job.salary}
+
+            </p>
+
+            <p>
+
+              ${job.description}
+
+            </p>
+
+            <div class="job-actions">
+
+              <button
+                class="btn btn-outline-primary"
+                onclick="viewJob(${index})"
+              >
+
+                View
+
+              </button>
+
+              <button
+                class="btn btn-success"
+                onclick="applyJob('${job.position}')"
+              >
+
+                Apply
+
+              </button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      `;
+
+    });
+
+  }
+
+  displayJobs();
+
+  updateStats();
+
+  function createJob(){
+
+    const company =
+    document.getElementById('company').value;
+
+    const position =
+    document.getElementById('position').value;
+
+    const location =
+    document.getElementById('location').value;
+
+    const salary =
+    document.getElementById('salary').value;
+
+    const description =
+    document.getElementById('description').value;
+
+    if(
+      company === '' ||
+      position === '' ||
+      location === '' ||
+      salary === '' ||
+      description === ''
+    ){
+
+      alert('Please fill all fields');
+
+      return;
+    }
+
+    jobs.push({
+      company,
+      position,
+      location,
+      salary,
+      description,
+      owner:true
+    });
+
+    displayJobs();
+
+    updateStats();
+
+    alert('Job Created Successfully');
+
+    document.getElementById('company').value = '';
+    document.getElementById('position').value = '';
+    document.getElementById('location').value = '';
+    document.getElementById('salary').value = '';
+    document.getElementById('description').value = '';
+
+  }
+
+  function applyJob(position){
+
+    alert('Applied Successfully for ' + position);
+
+  }
+
+  function viewJob(index){
+
+    const job = jobs[index];
+
+    alert(
+
+      "Company: " + job.company +
+
+      "\nPosition: " + job.position +
+
+      "\nLocation: " + job.location +
+
+      "\nSalary: " + job.salary +
+
+      "\nDescription: " + job.description
+
+    );
+
+  }
+
+  function searchJobs(){
+
+    const search =
+      document.getElementById('searchInput')
+      .value.toLowerCase();
+
+    const position =
+      document.getElementById('positionFilter')
+      .value.toLowerCase();
+
+    const location =
+      document.getElementById('locationFilter')
+      .value.toLowerCase();
+
+    const filtered = jobs.filter(job => {
+
+      return (
+
+        job.company.toLowerCase().includes(search) &&
+
+        (position === '' ||
+        job.position.toLowerCase() === position) &&
+
+        (location === '' ||
+        job.location.toLowerCase() === location)
+
+      );
+
+    });
+
+    displayJobs(filtered);
+
+  }
+
+</script>
+
+</body>
+
+</html>

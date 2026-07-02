@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Premium Alumni Dashboard</title>
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f172a,#1e1b4b);
+    color:white;
+    overflow:hidden;
+}
+
+/* LOGIN OVERLAY */
+
+.login-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,0.96);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+    transition:0.7s;
+}
+
+.login-box{
+    width:350px;
+    padding:35px;
+    border-radius:24px;
+    backdrop-filter:blur(18px);
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.12);
+    box-shadow:0 0 25px rgba(99,102,241,0.4);
+}
+
+.login-box h1{
+    margin-bottom:10px;
+    color:#fff;
+}
+
+.login-box p{
+    color:#94a3b8;
+    margin-bottom:25px;
+}
+
+.login-box input{
+    width:100%;
+    padding:14px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    margin-bottom:20px;
+    font-size:15px;
+}
+
+.login-box button{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#6366f1,#38bdf8);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-box button:hover{
+    transform:translateY(-2px);
+    box-shadow:0 0 20px rgba(56,189,248,0.5);
+}
+
+/* MAIN LAYOUT */
+
+.dashboard{
+    display:flex;
+    height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    width:260px;
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(20px);
+    border-right:1px solid rgba(255,255,255,0.1);
+    padding:30px 20px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:24px;
+    font-weight:700;
+    color:#fff;
+    margin-bottom:40px;
+}
+
+.logo span{
+    color:#38bdf8;
+    text-shadow:0 0 12px #38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:#cbd5e1;
+    padding:14px 18px;
+    border-radius:14px;
+    transition:0.3s;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    background:linear-gradient(90deg,#6366f1,#38bdf8);
+    color:white;
+    box-shadow:0 0 20px rgba(99,102,241,0.4);
+}
+
+.logout{
+    color:#f87171 !important;
+}
+
+/* MAIN */
+
+.main{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    overflow:auto;
+}
+
+/* HEADER */
+
+.header{
+    height:90px;
+    padding:20px 35px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+    background:rgba(255,255,255,0.03);
+    backdrop-filter:blur(10px);
+}
+
+.header h2{
+    font-size:26px;
+}
+
+.profile{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.avatar{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#6366f1,#38bdf8);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:700;
+    font-size:20px;
+}
+
+/* CONTENT */
+
+.content{
+    padding:30px;
+    flex:1;
+}
+
+.panel{
+    display:none;
+    animation:fade 0.5s ease;
+}
+
+.panel.active{
+    display:block;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* CARDS */
+
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:25px;
+}
+
+.card{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:22px;
+    padding:25px;
+    backdrop-filter:blur(18px);
+    box-shadow:0 0 20px rgba(0,0,0,0.2);
+}
+
+.card h3{
+    margin-bottom:15px;
+}
+
+.metric{
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:15px;
+}
+
+.tag{
+    display:inline-block;
+    padding:7px 14px;
+    border-radius:50px;
+    font-size:13px;
+}
+
+.success{
+    background:rgba(34,197,94,0.2);
+    color:#4ade80;
+}
+
+.pending{
+    background:rgba(251,191,36,0.15);
+    color:#facc15;
+}
+
+/* PROFILE FORM */
+
+.form-box{
+    max-width:500px;
+}
+
+.form-box input{
+    width:100%;
+    padding:14px;
+    margin-bottom:20px;
+    border:none;
+    outline:none;
+    border-radius:14px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+}
+
+.form-box button{
+    padding:14px 22px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(90deg,#6366f1,#38bdf8);
+    color:white;
+    cursor:pointer;
+}
+
+/* EVENTS */
+
+.timeline{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+.event{
+    padding:20px;
+    border-radius:18px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+/* JOB CARDS */
+
+.job-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.job-card{
+    padding:24px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+}
+
+.job-card h3{
+    margin-bottom:10px;
+}
+
+.job-card p{
+    color:#94a3b8;
+    margin-bottom:15px;
+}
+
+.job-card button{
+    padding:12px 18px;
+    border:none;
+    border-radius:12px;
+    background:#6366f1;
+    color:white;
+    cursor:pointer;
+}
+
+/* TERMINAL */
+
+.terminal{
+    background:black;
+    padding:25px;
+    border-radius:20px;
+    color:#38bdf8;
+    font-family:monospace;
+    min-height:300px;
+    border:1px solid rgba(56,189,248,0.3);
+}
+
+.terminal p{
+    margin-bottom:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+
+<div class="login-overlay" id="loginOverlay">
+
+    <div class="login-box">
+        <h1>Access Layer</h1>
+        <p>Enter your name to continue</p>
+
+        <input type="text" id="username" placeholder="Enter your name">
+
+        <button onclick="loginUser()">
+            Enter Dashboard
+        </button>
+    </div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div>
+
+            <div class="logo">
+                Neon<span>Board</span>
+            </div>
+
+            <nav class="nav-links">
+
+                <a class="nav-link active" data-panel="overview">
+                    <i class="fa-solid fa-chart-line"></i>
+                    Overview
+                </a>
+
+                <a class="nav-link" data-panel="profile">
+                    <i class="fa-solid fa-user"></i>
+                    Edit Profile
+                </a>
+
+                <a class="nav-link" data-panel="events">
+                    <i class="fa-solid fa-calendar"></i>
+                    Event Module
+                </a>
+
+                <a class="nav-link" data-panel="jobs">
+                    <i class="fa-solid fa-briefcase"></i>
+                    Job Module
+                </a>
+
+                <a class="nav-link" data-panel="communication">
+                    <i class="fa-solid fa-message"></i>
+                    Communication
+                </a>
+
+            </nav>
+
+        </div>
+
+        <a class="nav-links logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log Out
+        </a>
+
+    </aside>
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+        <!-- HEADER -->
+
+        <header class="header">
+
+            <h2 id="viewTitle">Overview</h2>
+
+            <div class="profile">
+                <div>
+                    <h4 id="greeting">Welcome, User</h4>
+                    <small style="color:#94a3b8;">Premium Dashboard</small>
+                </div>
+
+                <div class="avatar" id="avatar">
+                    U
+                </div>
+            </div>
+
+        </header>
+
+        <!-- CONTENT -->
+
+        <section class="content">
+
+            <!-- OVERVIEW -->
+
+            <div class="panel active" id="overview">
+
+                <div class="card-grid">
+
+                    <div class="card">
+                        <h3>Total Alumni</h3>
+                        <div class="metric">1,245</div>
+                        <span class="tag success">+18% Growth</span>
+                    </div>
+
+                    <div class="card">
+                        <h3>Events Running</h3>
+                        <div class="metric">12</div>
+                        <span class="tag pending">3 Pending</span>
+                    </div>
+
+                    <div class="card">
+                        <h3>Open Jobs</h3>
+                        <div class="metric">48</div>
+                        <span class="tag success">Active Hiring</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PROFILE -->
+
+            <div class="panel" id="profile">
+
+                <div class="form-box">
+
+                    <input type="text" id="displayName" placeholder="Display Name">
+
+                    <input type="email" placeholder="Email Address">
+
+                    <input type="text" placeholder="Department">
+
+                    <button onclick="saveProfile()">
+                        Save Profile
+                    </button>
+
+                </div>
+
+            </div>
+
+            <!-- EVENTS -->
+
+            <div class="panel" id="events">
+
+                <div class="timeline">
+
+                    <div class="event">
+                        <div>
+                            <h3>Alumni Meetup 2026</h3>
+                            <p style="color:#94a3b8;">June 10 • Auditorium</p>
+                        </div>
+
+                        <span class="tag success">Confirmed</span>
+                    </div>
+
+                    <div class="event">
+                        <div>
+                            <h3>Hackathon Event</h3>
+                            <p style="color:#94a3b8;">July 15 • Tech Hall</p>
+                        </div>
+
+                        <span class="tag pending">Pending</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- JOBS -->
+
+            <div class="panel" id="jobs">
+
+                <div class="job-grid">
+
+                    <div class="job-card">
+                        <h3>Frontend Developer</h3>
+                        <p>React • UI/UX • Remote</p>
+                        <button>Apply Now</button>
+                    </div>
+
+                    <div class="job-card">
+                        <h3>Backend Engineer</h3>
+                        <p>Python • Flask • API</p>
+                        <button>Apply Now</button>
+                    </div>
+
+                    <div class="job-card">
+                        <h3>Cloud Engineer</h3>
+                        <p>AWS • DevOps • Security</p>
+                        <button>Apply Now</button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- COMMUNICATION -->
+
+            <div class="panel" id="communication">
+
+                <div class="terminal">
+
+                    <p>> System initialized...</p>
+                    <p>> Alumni server connected.</p>
+                    <p>> 4 new messages received.</p>
+                    <p>> Event notification dispatched.</p>
+                    <p>> Communication channel stable.</p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+
+/* SIDEBAR NAVIGATION */
+
+const links = document.querySelectorAll(".nav-link");
+const panels = document.querySelectorAll(".panel");
+const viewTitle = document.getElementById("viewTitle");
+
+links.forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        links.forEach(item => item.classList.remove("active"));
+        link.classList.add("active");
+
+        panels.forEach(panel => panel.classList.remove("active"));
+
+        const target = link.getAttribute("data-panel");
+
+        document.getElementById(target).classList.add("active");
+
+        viewTitle.innerText = link.innerText.trim();
+
+    });
+
+});
+
+/* LOGIN */
+
+function loginUser(){
+
+    const username = document.getElementById("username").value;
+
+    if(username.trim() === ""){
+        alert("Please enter your name");
+        return;
+    }
+
+    document.getElementById("greeting").innerText =
+    "Welcome, " + username;
+
+    document.getElementById("avatar").innerText =
+    username.charAt(0).toUpperCase();
+
+    document.getElementById("displayName").value = username;
+
+    const overlay = document.getElementById("loginOverlay");
+
+    overlay.style.opacity = "0";
+    overlay.style.pointerEvents = "none";
+
+    setTimeout(() => {
+        overlay.style.display = "none";
+    },700);
+
+}
+
+/* PROFILE SAVE */
+
+function saveProfile(){
+
+    const newName = document.getElementById("displayName").value;
+
+    if(newName.trim() === ""){
+        alert("Name cannot be empty");
+        return;
+    }
+
+    document.getElementById("greeting").innerText =
+    "Welcome, " + newName;
+
+    document.getElementById("avatar").innerText =
+    newName.charAt(0).toUpperCase();
+
+    alert("Profile Updated Successfully");
+
+}
+
+</script>
+
+</body>
+</html>
